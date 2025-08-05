@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday !</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      #revealButton {
+        background: linear-gradient(90deg, #ff6ec4 0%, #7873f5 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 28px;
+        font-size: 1.1em;
+        font-weight: bold;
+        box-shadow: 0 2px 8px #0002;
+        cursor: pointer;
+        transition: background 0.3s, box-shadow 0.2s;
+      }
+      #revealButton:hover {
+        box-shadow: 0 4px 16px #7873f580;
+        background: linear-gradient(90deg, #7873f5 0%, #ff6ec4 100%);
+      }
+      #greeting {
+        background: linear-gradient(90deg, #ff6ec4 0%, #7873f5 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+    </style>
+</head>
+<body>
+    <canvas id="starCanvas" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;"></canvas>
+    <div class="container">
+       <h1 id="greeting">
+  Happy Birthday Ashi!
+
+    </h1>
+    <div id="countdown" style="font-size:1.3em;font-family:monospace;margin-bottom:18px;color:#7c3aed;font-weight:bold;"></div>
+        <p id="message"></p>
+        <button id="revealButton">Click for a Special Message!</button>
+        <div class="svg-cake-wrapper" style="margin-bottom:18px;">
+          <svg class="svg-cake" width="180" height="140" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cake base -->
+            <ellipse cx="90" cy="120" rx="70" ry="18" fill="#eab676"/>
+            <rect x="30" y="60" width="120" height="60" rx="18" fill="#fff3e6" stroke="#eab676" stroke-width="3"/>
+            <ellipse cx="90" cy="60" rx="60" ry="18" fill="#eab676"/>
+            <ellipse cx="90" cy="60" rx="60" ry="18" fill="#fff3e6" fill-opacity="0.7"/>
+            <!-- Cake icing -->
+            <path d="M30 70 Q40 80 50 70 Q60 60 70 70 Q80 80 90 70 Q100 60 110 70 Q120 80 130 70 Q140 60 150 70" stroke="#f7cad0" stroke-width="4" fill="none"/>
+            <!-- Icing drips -->
+            <ellipse cx="45" cy="75" rx="5" ry="7" fill="#f7cad0" fill-opacity="0.7"/>
+            <ellipse cx="75" cy="72" rx="4" ry="6" fill="#f7cad0" fill-opacity="0.7"/>
+            <ellipse cx="105" cy="75" rx="5" ry="7" fill="#f7cad0" fill-opacity="0.7"/>
+            <ellipse cx="135" cy="72" rx="4" ry="6" fill="#f7cad0" fill-opacity="0.7"/>
+            <!-- Sprinkles -->
+            <circle cx="60" cy="65" r="2" fill="#ff6ec4"/>
+            <circle cx="80" cy="68" r="2" fill="#57c1eb"/>
+            <circle cx="100" cy="66" r="2" fill="#a259f7"/>
+            <circle cx="120" cy="69" r="2" fill="#fbbf24"/>
+            <rect x="70" y="63" width="1.2" height="5" rx="0.6" fill="#34d399"/>
+            <rect x="110" y="65" width="1.2" height="5" rx="0.6" fill="#f43e3e"/>
+            <!-- Cherry on top -->
+            <circle cx="90" cy="54" r="6" fill="#f43e3e" stroke="#b91c1c" stroke-width="1.5"/>
+            <ellipse cx="92" cy="52" rx="1.5" ry="2.5" fill="#fff" fill-opacity="0.7"/>
+            <!-- Candles -->
+            <g class="candles">
+              <rect x="60" y="40" width="6" height="22" rx="3" fill="#b2b2b2"/>
+              <rect x="87" y="36" width="6" height="26" rx="3" fill="#b2b2b2"/>
+              <rect x="114" y="44" width="6" height="18" rx="3" fill="#b2b2b2"/>
+              <!-- Flames -->
+              <ellipse class="flame" cx="63" cy="38" rx="3" ry="6" fill="#ffe066"/>
+              <ellipse class="flame" cx="90" cy="34" rx="3" ry="6" fill="#ffe066"/>
+              <ellipse class="flame" cx="117" cy="42" rx="3" ry="6" fill="#ffe066"/>
+            </g>
+          </svg>
+        </div>
+        <div class="slideshow-container" style="max-width:400px;margin:0 auto 18px auto;">
+          <div class="slide fade">
+            <img src="img1.webp" alt="Memory 1" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img2.webp" alt="Memory 2" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img3.webp" alt="Memory 3" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img4.webp" alt="Memory 4" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img5.webp" alt="Memory 5" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img6.webp" alt="Memory 6" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img7.webp" alt="Memory 7" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img8.webp" alt="Memory 8" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img9.webp" alt="Memory 9" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          <div class="slide fade">
+            <img src="img10.jpg" alt="Memory 10" style="width:100%;border-radius:12px;">
+            <div class="caption" style="text-align:center;color:#fff;background:rgba(0,0,0,0.4);padding:6px 0;margin-top:-38px;border-radius:0 0 12px 12px;font-size:1em;">The way time flies...but some days stay.</div>
+          </div>
+          
+        </div>
+        <div id="specialMessage" class="hidden">
+            <p>Dearest <span id="friendName">Ashi</span>,</p>
+            <p>🎉 Happy Birthday Again!
+    To the most amazing sister in the world,<br><br>
+    Your smile lights up every room, and your heart makes everything warmer. 💖<br>
+    On your special day, I just want to say how lucky I am to have you in my life.<br>
+    May your year ahead be filled with endless laughter, unforgettable memories, and all the cake you can eat! 🎂🎁🍰<br><br>
+    Love you to the moon and back! 🌙✨
+
+</p>
+            <p>Adarsh</p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+      confetti({ spread: 180, origin: { y: 0.6 } });
+    </script>
+    <script>
+      // Birthday Countdown Timer
+      function updateCountdown() {
+        const now = new Date();
+        // Set countdown to September 1, 2025
+        const bday = new Date(2025, 8, 1, 0, 0, 0, 0); // September is month 8 (0-indexed)
+        const diff = bday - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        document.getElementById('countdown').textContent =
+          `🎉 Birthday in ${days}d ${hours}h ${mins}m ${secs}s`;
+      }
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+    </script>
+    <script>
+      // Animate birthday message letter-by-letter
+      const messageText = "Wishing you a day filled with joy, laughter, and everything wonderful.";
+      const messageElem = document.getElementById('message');
+      let msgIdx = 0;
+      function typeMessage() {
+        if (msgIdx <= messageText.length) {
+          messageElem.textContent = messageText.slice(0, msgIdx);
+          msgIdx++;
+          setTimeout(typeMessage, 36);
+          messageElem.style.fontWeight = 'bold';
+        }
+      }
+      typeMessage();
+    </script>
+    <script>
+      // Hide the animated message when the reveal button is clicked
+      document.getElementById('revealButton').addEventListener('click', function() {
+        document.getElementById('message').style.display = 'none';
+        document.getElementById('revealButton').style.display = 'none';
+        document.getElementById('specialMessage').style.display = 'block';
+      });
+    </script>
+
+  <!-- Removed duplicate music control script. Only one instance below. -->
+
+    <script>
+      // Twinkling stars background
+      const starCanvas = document.getElementById('starCanvas');
+      const ctx = starCanvas.getContext('2d');
+      let stars = [];
+      function resizeStars() {
+        starCanvas.width = window.innerWidth;
+        starCanvas.height = window.innerHeight;
+      }
+      resizeStars();
+      window.addEventListener('resize', resizeStars);
+      function createStars(count) {
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * starCanvas.width,
+            y: Math.random() * starCanvas.height,
+            r: Math.random() * 1.2 + 0.5,
+            alpha: Math.random(),
+            dAlpha: (Math.random() * 0.02 + 0.01) * (Math.random() < 0.5 ? 1 : -1)
+          });
+        }
+      }
+      function animateStars() {
+        ctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+        for (let s of stars) {
+          ctx.save();
+          ctx.globalAlpha = Math.abs(s.alpha);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, 2 * Math.PI);
+          ctx.fillStyle = '#fff';
+          ctx.shadowColor = '#fff';
+          ctx.shadowBlur = 8;
+          ctx.fill();
+          ctx.restore();
+          s.alpha += s.dAlpha;
+          if (s.alpha <= 0 || s.alpha >= 1) s.dAlpha *= -1;
+        }
+        requestAnimationFrame(animateStars);
+      }
+      function setupStars() {
+        createStars(Math.floor(window.innerWidth / 8));
+      }
+      setupStars();
+      window.addEventListener('resize', setupStars);
+      animateStars();
+    </script>
+    <script>
+      let slideIndex = 0;
+      showSlides();
+
+      function showSlides() {
+        const slides = document.querySelectorAll(".slide");
+        slides.forEach(slide => slide.style.display = "none");
+        slideIndex++;
+        if (slideIndex > slides.length) slideIndex = 1;
+        if (slides.length > 0) slides[slideIndex - 1].style.display = "block";
+        setTimeout(showSlides, 3000); // Change image every 3 seconds
+      }
+    </script>
+  <!-- Only one music control script should be present. -->
+
+    <!-- Music-related code removed -->
+    <script src="script.js"></script>
+</body>
+</html>
